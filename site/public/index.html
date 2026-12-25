@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEMPLO-64: um sistema operacional em 162 KB</title>
+<meta name="description" content="Sistema operacional de 64 bits com cara de Commodore 64 e espírito de TempleOS. Jogos, BASIC, paint e simuladores, tudo offline. Grátis para baixar.">
+<meta name="theme-color" content="#141852">
+<meta property="og:title" content="TEMPLO-64">
+<meta property="og:description" content="Um sistema operacional inteiro, com cara de Commodore 64, que dá boot sozinho.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="templo64.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#baixar">Ir para o download</a>
+
+<header class="titulo">
+  <canvas id="cena" aria-hidden="true"></canvas>
+  <div class="logo">
+    <h1>TEMPLO-64</h1>
+    <p>Um sistema operacional inteiro. <br>Dá boot sozinho e nunca toca na internet.</p>
+  </div>
+  <nav class="inicio" aria-label="Principal">
+    <a href="#baixar">Baixar grátis</a>
+    <a href="#programas">Ver por dentro</a>
+    <a href="https://github.com/rafapasine/templo-64">Código no GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section id="programas" class="faixa noite">
+    <h2>Escolha um programa</h2>
+    <div class="seletor">
+      <div class="janela lista" role="tablist" aria-label="Programas" aria-orientation="vertical" id="lista"></div>
+      <div class="visor" role="tabpanel" id="painel" aria-labelledby="t0" tabindex="0">
+        <div class="tubo"><img id="foto" src="img/menu.png" width="720" height="480" alt="Menu do TEMPLO-64 com a lista de programas"></div>
+        <div class="janela fala"><p id="fala">Tecle F1 e tudo aparece: jogos, simuladores e ferramentas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="baixar" class="faixa pedra">
+    <h2>Baixar</h2>
+    <div class="itens">
+      <article class="janela item">
+        <h3>Para VirtualBox</h3>
+        <p>A máquina virtual pronta. Importe e ligue. Serve para Windows, Linux e Mac com processador Intel ou AMD.</p>
+        <a class="botao" href="download/templo-64.ova" download>Baixar .ova <span data-kb="templo-64.ova"></span></a>
+        <details><summary>Conferir SHA-256</summary><code data-sha="templo-64.ova">carregando</code></details>
+      </article>
+      <article class="janela item">
+        <h3>Imagem de disco</h3>
+        <p>O disco puro, para QEMU e outros emuladores. É a opção para Mac com chip M.</p>
+        <a class="botao outro" href="download/templo-64.zip" download>Baixar .zip <span data-kb="templo-64.zip"></span></a>
+        <details><summary>Conferir SHA-256</summary><code data-sha="templo-64.zip">carregando</code></details>
+      </article>
+    </div>
+
+    <h2 id="instalar">Ligar em 3 passos</h2>
+    <ol class="passos">
+      <li class="janela"><h3>Instale o VirtualBox</h3><p>É gratuito, em <a href="https://www.virtualbox.org/wiki/Downloads">virtualbox.org</a>. Use a versão 7 ou mais nova.</p></li>
+      <li class="janela"><h3>Importe o arquivo</h3><p>No VirtualBox, abra Arquivo, Importar Appliance, e escolha o <b>templo-64.ova</b>.</p></li>
+      <li class="janela"><h3>Inicie</h3><p>Clique em Iniciar. Quando aparecer READY, tecle <kbd>F1</kbd>.</p></li>
+    </ol>
+    <p class="nota">No QEMU: <code>qemu-system-x86_64 -drive file=templo64.img,format=raw</code></p>
+    <p class="nota">O mouse fica preso na máquina virtual ao clicar nela. O Ctrl da direita solta. Se as teclas saírem trocadas, digite <code>TECLADO US</code> ou <code>TECLADO BR</code>.</p>
+  </section>
+
+  <section class="faixa azul64" aria-labelledby="ex">
+    <h2 id="ex">Ligou, programou</h2>
+    <div class="basic">
+      <p>Como no Commodore 64, o terminal é um BASIC. Digite as linhas, depois RUN, e a tela vira um labirinto.</p>
+      <pre id="c64" aria-label="Programa em BASIC de duas linhas que desenha um labirinto"><span id="codigo">10 PRINT CHR$(205.5+RND(1));
+20 GOTO 10
+RUN</span><span id="lab" aria-hidden="true"></span></pre>
+    </div>
+  </section>
+
+  <section class="faixa noite">
+    <h2>Ficha técnica</h2>
+    <dl class="ficha">
+      <div><dt>Processador</dt><dd>64 bits, um núcleo</dd></div>
+      <div><dt>Memória</dt><dd>128 MB</dd></div>
+      <div><dt>Vídeo</dt><dd>320 x 200, 16 cores</dd></div>
+      <div><dt>Som</dt><dd>Sound Blaster 16</dd></div>
+      <div><dt>Boot</dt><dd>BIOS ou modo Legacy</dd></div>
+      <div><dt>Rede</dt><dd>Nenhuma, de propósito</dd></div>
+      <div><dt>Arquivos</dt><dd>Até 64, de 64 KB</dd></div>
+      <div><dt>Escrito em</dt><dd>C e assembly</dd></div>
+    </dl>
+    <p class="nota clara">Testado em VirtualBox 7.2 e QEMU 11. Ainda não foi testado em um PC de verdade.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Uma homenagem ao TempleOS, de Terry A. Davis, e ao Commodore 64. Projeto independente, sem ligação com os donos dessas marcas.</p>
+  <p><a href="https://github.com/rafapasine/templo-64">github.com/rafapasine/templo-64</a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

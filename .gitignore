@@ -2,3 +2,8 @@
 build/
 templo64.img
 templo64.vmdk
+site/node_modules/
+site/.firebase/
+site/public/download/
+.claude/
+*.log

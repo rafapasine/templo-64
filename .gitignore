@@ -1,0 +1,4 @@
+# gerados por compilar.ps1
+build/
+templo64.img
+templo64.vmdk
